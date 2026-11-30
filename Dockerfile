@@ -11,7 +11,7 @@
 # The -otel variant ships ngx_otel_module (traces over OTLP/gRPC to the
 # Collector, fikua-docs conv-observability.md); its nginx.conf does not
 # load it, hence the sed.
-FROM nginx:1.30.7-alpine-otel@sha256:a05474d618c6a5da1081380cb54728f53743bc295b04f6dc5378a6282c90d190
+FROM nginx:1.31.0-alpine-otel@sha256:f1752c78616d50251e0a8221103c9e2df4de1209509df36e0200902cdc7f2df1
 
 # Runs as the unprivileged nginx user: port 8080, pid file in /tmp, and
 # the directories the entrypoint (envsubst) and nginx write to owned by it.
