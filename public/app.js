@@ -17,7 +17,23 @@
 
 (() => {
     const params = new URLSearchParams(window.location.search);
-    const returnUrl = params.get('return_url') || 'https://lab.fikua.com/issuer';
+    const DEFAULT_RETURN_URL = 'https://lab.fikua.com/issuer';
+    // return_url comes from the query string: only https:// on fikua.com (or
+    // http://localhost for development) is accepted. Anything else, such as a
+    // javascript: URL or another site, falls back to the default (open redirect
+    // and XSS through location.href).
+    function safeReturnUrl(raw) {
+        if (!raw) return DEFAULT_RETURN_URL;
+        try {
+            const u = new URL(raw);
+            const local = u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1');
+            const fikua = u.protocol === 'https:' && (u.hostname === 'fikua.com' || u.hostname.endsWith('.fikua.com'));
+            return local || fikua ? u.href : DEFAULT_RETURN_URL;
+        } catch {
+            return DEFAULT_RETURN_URL;
+        }
+    }
+    const returnUrl = safeReturnUrl(params.get('return_url'));
 
     const phases = {
         loading: document.getElementById('phase-loading'),
