@@ -5,7 +5,7 @@ name: CI
 # X.Y.Z on every v*.*.* tag (gh release create vX.Y.Z).
 #
 # Deploying is not done here: fikua-platform-iac pins the version in
-# projects/fikua-lab/cert/compose.yaml and Dependabot there proposes each new
+# projects/fikua-lab/cert/compose.yaml and Renovate there merges each new
 # X.Y.Z (ADR 0019).
 on:
   push:
@@ -21,14 +21,14 @@ permissions:
 jobs:
   gitleaks:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
-    uses: fikua/fikua-ci-workflows/.github/workflows/gitleaks.yml@383c2bdf97121b1405704f30468b0a45272cae73  # v1.2.0
+    uses: fikua/fikua-ci-workflows/.github/workflows/gitleaks.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
 
   release:
     if: github.event_name != 'pull_request'
     permissions:
       contents: read
       packages: write
-    uses: fikua/fikua-ci-workflows/.github/workflows/image-release.yml@383c2bdf97121b1405704f30468b0a45272cae73  # v1.2.0
+    uses: fikua/fikua-ci-workflows/.github/workflows/image-release.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
     with:
       image: fikua-lab-cert
       dockerhub: false
