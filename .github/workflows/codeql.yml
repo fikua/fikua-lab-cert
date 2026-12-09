@@ -17,6 +17,6 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: fikua/fikua-ci-workflows/.github/workflows/codeql.yml@383c2bdf97121b1405704f30468b0a45272cae73  # v1.2.0
+    uses: fikua/fikua-ci-workflows/.github/workflows/codeql.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
     with:
       languages: '["javascript-typescript", "actions"]'
