@@ -94,7 +94,7 @@ This repository only publishes the image; it never touches the VPS.
 
 1. **Build**: every push to `main` publishes `ghcr.io/fikua/fikua-lab-cert`
    as `latest` and `sha-<short>` (`.github/workflows/ci.yml`, shared
-   workflows from `fikua-ci-workflows`).
+   workflows from `fikua-platform-ci-workflows`).
 2. **Release**: `gh release create vX.Y.Z` publishes the image as `X.Y.Z`.
 3. **Deploy**: `fikua-platform-iac` pins the version in
    `projects/fikua-lab/cert/compose.yaml` (the production compose; there is
