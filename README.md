@@ -37,8 +37,9 @@ LoTL of ~400 CAs; see ADR 0008r1).
 ├── compose.yaml                Local dev compose (builds + runs on :8080)
 ├── traefik-dynamic.yml         Traefik tls.options + passTLSClientCert middleware
 ├── .github/workflows/
-│   ├── ci.yml                  gitleaks + multi-arch image to GHCR (shared workflows)
+│   ├── ci.yml                  gitleaks, smoke test + multi-arch image to GHCR
 │   └── codeql.yml              CodeQL (shared workflow)
+├── scripts/smoke-test.sh       Builds, starts and checks the image (CI runs it)
 ├── public/
 │   ├── index.html
 │   ├── app.js                  Reads /cert-info headers and renders the cert
