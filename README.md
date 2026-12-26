@@ -40,16 +40,12 @@ LoTL of ~400 CAs; see ADR 0008r1).
 │   ├── ci.yml                  gitleaks, smoke test + multi-arch image to GHCR
 │   └── codeql.yml              CodeQL (shared workflow)
 ├── scripts/smoke-test.sh       Builds, starts and checks the image (CI runs it)
-├── public/
-│   ├── index.html
-│   ├── app.js                  Reads /cert-info headers and renders the cert
-│   ├── style.css
-│   ├── favicon.svg
-│   └── shared/                 Vendored shared assets (error pages)
-├── src/index.ts                Legacy Cloudflare Worker (kept for reference)
-├── wrangler.toml               Legacy Worker config (kept for reference)
-├── tsconfig.json
-└── package.json
+└── public/
+    ├── index.html
+    ├── app.js                  Reads /cert-info headers and renders the cert
+    ├── style.css
+    ├── favicon.svg
+    └── shared/                 Vendored shared assets (error pages)
 ```
 
 ## Local development
