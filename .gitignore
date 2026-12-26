@@ -10,11 +10,3 @@ Thumbs.db
 
 # Logs
 *.log
-
-# Wrangler local state
-.wrangler/
-.dev.vars
-
-# Node (for the Worker code + wrangler)
-node_modules/
-*.tsbuildinfo
