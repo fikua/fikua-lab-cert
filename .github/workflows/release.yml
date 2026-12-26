@@ -1,6 +1,6 @@
 name: Scheduled release
 
-# A patch release every Monday when one is needed (fikua-ci-workflows,
+# A patch release every Monday when one is needed (fikua-platform-ci-workflows,
 # "Scheduled release"): main changed since the last vX.Y.Z, or that image has
 # fixable HIGH/CRITICAL OS findings. Renovate in fikua-platform-iac then
 # merges the new version, which deploys it.
@@ -17,7 +17,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: fikua/fikua-ci-workflows/.github/workflows/release-check.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/release-check.yml@432b5ac8a220b50c961cbf66392623280d6821fd  # v2.3.1
     with:
       image: fikua-lab-cert
 
@@ -27,7 +27,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: fikua/fikua-ci-workflows/.github/workflows/image-release.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/image-release.yml@432b5ac8a220b50c961cbf66392623280d6821fd  # v2.3.1
     with:
       image: fikua-lab-cert
       version: ${{ needs.check.outputs.version }}
@@ -37,6 +37,6 @@ jobs:
     needs: [check, image]
     permissions:
       contents: write
-    uses: fikua/fikua-ci-workflows/.github/workflows/github-release.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/github-release.yml@432b5ac8a220b50c961cbf66392623280d6821fd  # v2.3.1
     with:
       version: ${{ needs.check.outputs.version }}

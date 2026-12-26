@@ -1,6 +1,6 @@
 name: CodeQL
 
-# Shared workflow: fikua/fikua-ci-workflows (ADR 0018).
+# Shared workflow: fikua/fikua-platform-ci-workflows (ADR 0018).
 on:
   push:
     branches: [main]
@@ -17,6 +17,6 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: fikua/fikua-ci-workflows/.github/workflows/codeql.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/codeql.yml@432b5ac8a220b50c961cbf66392623280d6821fd  # v2.3.1
     with:
       languages: '["javascript-typescript", "actions"]'

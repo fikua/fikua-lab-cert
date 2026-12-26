@@ -94,12 +94,12 @@ This repository only publishes the image; it never touches the VPS.
 
 1. **Build**: every push to `main` publishes `ghcr.io/fikua/fikua-lab-cert`
    as `latest` and `sha-<short>` (`.github/workflows/ci.yml`, shared
-   workflows from `fikua-ci-workflows`).
+   workflows from `fikua-platform-ci-workflows`).
 2. **Release**: `gh release create vX.Y.Z` publishes the image as `X.Y.Z`.
 3. **Deploy**: `fikua-platform-iac` pins the version in
    `projects/fikua-lab/cert/compose.yaml` (the production compose; there is
-   no copy here). Dependabot there opens a pull request for each new
-   `X.Y.Z`; merging it deploys (fikua-docs ADR 0019).
+   no copy here). Renovate there merges each new patch `X.Y.Z`, which
+   deploys it (fikua-docs ADR 0019).
 
 No VPS or registry secret is needed here: the image is pushed with
 `GITHUB_TOKEN`.
