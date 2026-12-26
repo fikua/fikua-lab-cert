@@ -21,8 +21,22 @@ jobs:
     with:
       image: fikua-lab-cert
 
-  image:
+  test:
     needs: [check]
+    if: needs.check.outputs.version != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build, start and check the image
+        run: scripts/smoke-test.sh
+
+  image:
+    needs: [check, test]
     if: needs.check.outputs.version != ''
     permissions:
       contents: read

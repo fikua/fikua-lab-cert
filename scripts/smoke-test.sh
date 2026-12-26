@@ -30,10 +30,22 @@ for _ in $(seq 20); do
 done
 [ "${up:-}" = 1 ] || fail "/healthz does not answer ok"
 
+# The image's own HEALTHCHECK: Traefik takes an unhealthy container out.
+healthcheck=$(docker inspect -f '{{index .Config.Healthcheck.Test 1}}' "$container")
+docker exec "$container" sh -c "$healthcheck" >/dev/null 2>&1 || fail "the HEALTHCHECK fails"
+[ "$(docker exec "$container" id -u)" != 0 ] || fail "the container runs as root"
+
 # The page and its own files, byte for byte as in the repository.
-for file in index.html app.js style.css; do
+while read -r file type; do
   curl -sf -m 5 "$url/$file" | cmp -s - "public/$file" || fail "/$file is not public/$file"
-done
+  got=$(curl -s -m 5 -o /dev/null -w '%{content_type}' "$url/$file")
+  [[ $got == "$type"* ]] || fail "/$file is served as '$got', not $type"
+done <<'EOF'
+index.html text/html
+app.js application/javascript
+style.css text/css
+favicon.svg image/svg+xml
+EOF
 for path in / /any/unknown/path; do
   curl -sf -m 5 "$url$path" | cmp -s - public/index.html || fail "$path is not public/index.html"
 done
@@ -51,5 +63,8 @@ value='Subject%3D%22CN%3DTest%20Person%2CC%3DES%22%3BIssuer%3D%22CN%3DTest%20CA%
 some=$(cert_info -H "X-Forwarded-Tls-Client-Cert-Info: $value")
 has "$some" 'X-Client-Verify: 1' "/cert-info does not see the certificate"
 has "$some" "X-Client-Cert-Info: $value" "/cert-info changes the certificate data"
+
+# No access log: it would hold the visitor's IP.
+! docker logs "$container" 2>&1 | grep -qE '"(GET|HEAD) /' || fail "the requests are logged"
 
 echo "OK: the image builds, starts and answers"
