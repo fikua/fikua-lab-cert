@@ -1,0 +1,42 @@
+name: Scheduled release
+
+# A patch release every Monday when one is needed (fikua-platform-ci-workflows,
+# "Scheduled release"): main changed since the last vX.Y.Z, or that image has
+# fixable HIGH/CRITICAL OS findings. Renovate in fikua-platform-iac then
+# merges the new version, which deploys it.
+on:
+  schedule:
+    - cron: '0 6 * * 1'  # Monday 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      packages: read
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/release-check.yml@432b5ac8a220b50c961cbf66392623280d6821fd  # v2.3.1
+    with:
+      image: fikua-lab-cert
+
+  image:
+    needs: [check]
+    if: needs.check.outputs.version != ''
+    permissions:
+      contents: read
+      packages: write
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/image-release.yml@432b5ac8a220b50c961cbf66392623280d6821fd  # v2.3.1
+    with:
+      image: fikua-lab-cert
+      version: ${{ needs.check.outputs.version }}
+      dockerhub: false
+
+  release:
+    needs: [check, image]
+    permissions:
+      contents: write
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/github-release.yml@432b5ac8a220b50c961cbf66392623280d6821fd  # v2.3.1
+    with:
+      version: ${{ needs.check.outputs.version }}
